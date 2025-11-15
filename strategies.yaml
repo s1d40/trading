@@ -1,0 +1,26 @@
+# config/strategies.yaml
+#
+# This file defines the strategies to be loaded and run by the Helios engine.
+# Each top-level key is a unique identifier for a strategy instance.
+
+trend_momentum_eurusd:
+  enabled: true
+  # The path to the Python class that implements the strategy logic.
+  class: "helios.strategies.trend_momentum.TrendMomentumRSI"
+  # The asset this strategy instance will trade.
+  symbol: "EURUSD"
+  # Strategy-specific parameters that will be passed to the class.
+  # This allows tuning without changing code.
+  parameters:
+    ema_period: 200
+    rsi_period: 14
+    rsi_oversold: 30
+    rsi_overbought: 70
+
+ma_crossover_gbpusd:
+  enabled: false # This strategy will be ignored by the engine.
+  class: "helios.strategies.ma_crossover.MACrossover"
+  symbol: "GBPUSD"
+  parameters:
+    fast_ma_period: 10
+    slow_ma_period: 20
